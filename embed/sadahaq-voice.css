@@ -1,0 +1,312 @@
+/**
+ * Sadahaq Indian Voice & Accent Microservice UI
+ * Warm Heritage Palette: #FFF8F0, #F5EDE0, #D4AF37, #2C1810, #C85A32, #197D09
+ */
+
+/* Floating Controls Container */
+.sh-voice-dock {
+  position: fixed;
+  bottom: 86px; /* Above YouTube Music bottom bar */
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9998;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Floating Action Pills */
+.sh-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 24px;
+  background: #2C1810;
+  color: #FFF8F0;
+  border: 1.5px solid #D4AF37;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(44, 24, 16, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.sh-voice-btn:hover {
+  background: #5C4033;
+  border-color: #F5EDE0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(44, 24, 16, 0.55);
+}
+
+.sh-voice-btn.active {
+  background: #C85A32;
+  border-color: #D4AF37;
+}
+
+.sh-voice-mic-pulse {
+  position: relative;
+}
+
+.sh-voice-mic-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 26px;
+  border: 2px solid #D4AF37;
+  opacity: 0;
+  animation: shPulse 2s infinite;
+}
+
+@keyframes shPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 0; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+/* Speaking Floating Banner */
+.sh-speaking-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2C1810;
+  color: #FFF8F0;
+  border: 2px solid #D4AF37;
+  border-radius: 30px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.6);
+  z-index: 10001;
+  animation: shSlideDown 0.3s ease-out;
+}
+
+@keyframes shSlideDown {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.sh-speaking-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.sh-speaking-bars span {
+  width: 3px;
+  height: 100%;
+  background: #D4AF37;
+  border-radius: 2px;
+  animation: shBarJump 0.8s ease-in-out infinite alternate;
+}
+
+.sh-speaking-bars span:nth-child(2) { animation-delay: 0.2s; }
+.sh-speaking-bars span:nth-child(3) { animation-delay: 0.4s; }
+.sh-speaking-bars span:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes shBarJump {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+/* Modal Overlay */
+.sh-voice-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.sh-voice-modal-card {
+  background: #FFFDF9;
+  border: 2px solid #D4AF37;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 580px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(44, 24, 16, 0.45);
+  color: #2C1810;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.sh-modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #F5EDE0;
+  border: 1px solid #D4AF37;
+  color: #2C1810;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.sh-modal-close-btn:hover {
+  background: #C85A32;
+  color: #FFFDF9;
+}
+
+.sh-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2C1810;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sh-modal-subtitle {
+  font-size: 13px;
+  color: #5C4033;
+  margin: 0 0 20px 0;
+}
+
+/* Calibration Card */
+.sh-calib-box {
+  background: #FFF8F0;
+  border: 1.5px solid #F5EDE0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sh-calib-prompt-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2C1810;
+  line-height: 1.5;
+  background: #FFFDF9;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border-left: 4px solid #D4AF37;
+  margin: 12px 0 16px 0;
+  text-align: left;
+}
+
+.sh-calib-rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: #C85A32;
+  color: #FFFDF9;
+  border: none;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(200, 90, 50, 0.4);
+  transition: all 0.2s;
+}
+
+.sh-calib-rec-btn:hover {
+  background: #A34421;
+  transform: scale(1.03);
+}
+
+.sh-calib-rec-btn.recording {
+  background: #197D09;
+  animation: shPulseRec 1.2s infinite;
+}
+
+@keyframes shPulseRec {
+  0% { box-shadow: 0 0 0 0 rgba(25, 125, 9, 0.7); }
+  70% { box-shadow: 0 0 0 14px rgba(25, 125, 9, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(25, 125, 9, 0); }
+}
+
+/* Result Card */
+.sh-result-card {
+  background: #FFF8F0;
+  border: 2px solid #197D09;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.sh-badge-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #197D09;
+  color: #FFFDF9;
+  margin-bottom: 8px;
+}
+
+/* Voice Selector Grid */
+.sh-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sh-voice-card {
+  background: #FFF8F0;
+  border: 1.5px solid #F5EDE0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.sh-voice-card:hover {
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+}
+
+.sh-voice-card.selected {
+  border-color: #D4AF37;
+  background: #F5EDE0;
+  box-shadow: 0 0 0 2px #D4AF37;
+}
+
+.sh-vc-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2C1810;
+}
+
+.sh-vc-desc {
+  font-size: 11px;
+  color: #5C4033;
+  margin-top: 2px;
+}
+
+.sh-vc-play-btn {
+  background: none;
+  border: none;
+  color: #C85A32;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
